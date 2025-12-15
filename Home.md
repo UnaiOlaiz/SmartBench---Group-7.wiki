@@ -1,11 +1,33 @@
 Welcome to the SmartBench---Group-7 wiki!
 
 # SMARTBENCH
-Smartbench is the final project for our IoT subject for this course, for which we have created an intelligent bench with an integrated **RaspberryPi** to encourage social cohesion around university campuses and social areas using the latest 4.0 technology. Having a futuristic and appealing design, our bench will be reactive  to human interaction through tools such as databases in the cloud, API interactions, and many more sensors and actuators.
+This is wiki of the SmartBench project. There is explained everything you need to know.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/78250eb4-df56-4bea-be33-284456dd7332" width="544" />
 </p>
+
+## 1. Project Overview
+Smartbench is the final project for our IoT subject for this course, for which we have created an intelligent bench with an integrated **RaspberryPi** to encourage social cohesion around university campuses and social areas using the latest 4.0 technology. Having a futuristic and appealing design, our bench will be reactive  to human interaction through tools such as databases in the cloud, API interactions, and many more sensors and actuators.
+
+## 2. Repository Structure (Final)
+xxx
+xxx
+xxx
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 1. Prerequisites
 In order to successfully setup and run the automatized bench, there are severall prerequisites we must ensure we fullfill. Which would be the following:
