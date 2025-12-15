@@ -9,54 +9,86 @@ This is wiki of the SmartBench project. There is explained everything you need t
 Smartbench is the final project for our IoT subject for this course, for which we have created an intelligent bench with an integrated **RaspberryPi** to encourage social cohesion around university campuses and social areas using the latest 4.0 technology. Having a futuristic and appealing design, our bench will be reactive  to human interaction through tools such as databases in the cloud, API interactions, and many more sensors and actuators.
 
 ## 2. Repository Structure (Final)
-xxx
-xxx
-xxx
-xxx
-xxx
-xxx
+This is the final structure of our project, where we have stored all the previous trial files in the `old/` directory and the ones we will use in the `final/` directory. Apart from that all the files that are outside from those two directories will be complementary or the ones that will be directly executed to carry on the process.
+```bash
+├── bluez-alsa
+├── final
+│   ├── button_control.py
+│   ├── influxdata-archive_compat.key
+│   ├── led_weather.py
+│   ├── notif_flash.py
+│   └── weather_influx.py
+├── grove.py
+├── old
+│   ├── audio_manager.py
+│   ├── button.log
+│   ├── buttonThingSpeak.py
+│   ├── cron.log
+│   ├── led.log
+│   ├── light_sensor.py
+│   ├── lights.py
+│   ├── lightsV2.py
+│   ├── trial.txt
+│   ├── weatherleds.py
+│   └── weather.log
+├── __pycache__
+│   └── lightsV2.cpython-313.pyc
+├── README.md
+├── spotify-control.sh
+├── start_cli.sh
+├── stop_smartbench.sh
+└── wake_sony.sh
+```
 
 ## 3. Core Python Files
-
-### 3.1 buttonThingSpeak.py
+### 3.1 button_control.py
 Role:
 - Detects button presses
-- Sends interaction events to ThingSpeak
+- Sends interaction events to ThingSpeak each 1 second interval
+- Sends information output via terminal
 
 Responsibilities:
 - Read GPIO button state
 - Upload data using HTTP GET requests
 This file is central for usage metrics such as button presses per day.
 
-### 3.2
-### 3.3
-### 3.4
-### 3.5
-### 3.6
-### 3.7
+### 3.2 led_weather.py
+Role:
+- Query the temperature recorded and display it in the terminal.
+- Depending on the day of the week display a certain LED display. If we are on a Friday or Saturday, then display the party lights. If we are not, display colder/hotter displays depending on a threshold established for the temperature queried from the cloud DB. 
+
+Responsibilities:
+- Intermediary between the LED bar sensor and the temperature recorded. 
+
+### 3.3 weather_influx.py
+Role:
+- Get the temperature information straight from a weather API. 
+- Store it in the cloud DB. 
+
+Responsibilities:
+- Get the current temperature of **Bilbao** from the weather API and store it **InfluxDB**.
+
+### 3.4 notif_flash.py
+Role:
+- Display the *notification lights* set up.
+
+Responsibilities:
+- When the button is pressed, it will display a flash of white lights. 
 
 ## 4. Audio Integration
+In order to play music from the bench, we will use the third-party repository `Raspotify`, which will be initialized when the automation is executed. This library will allow the bench to play as a playable device in *Spotify*, making it possible to choose a song to reproduce from our devices and make it sound straight from the bench. 
 
-## 5. System Automation & OS Management
+## 5. Data Storage & Visualization
+We have managed to integrate two different services for storing and visualizing our captured data. 
+### 5.1 ThingSpeak
+We have used this service to store and visualize data captured when the button is pressed (1) or released (0). via a graphical representation, we have visualized an evolution of the pressing/releasing process over time that oscilates between the values of 0 and 1. 
 
-## 6. Data Storage & Visualisation
+### 5.2 InfluxDB
+For the task of storing and retrieving temperature information queried from the weather API, we have used this specific cloud DB. Inside we created a *bucket* for the project and stored all the required data. Being able to visualize it in a tabular or graphical way, it is then possible to query from it using simple **SQL** queries. 
 
-## 7. Deployment Workflow
-
-## 8. Replication Guide (Summary)
-
-
-
-
-
-
-
-
-
-
-
-## 1. Prerequisites
-In order to successfully setup and run the automatized bench, there are severall prerequisites we must ensure we fullfill. Which would be the following:
+## 6. Replication Guide (Summary)
+### 6.1. Prerequisites
+In order to successfully setup and run the automatized bench, there are several prerequisites we must ensure we fullfill. Which would be the following:
 
 - The bench device must be connected at all times to energy supply.
 - Each sensor connected to the **RaspberryPi** must be connected to the corresponding port to ensure a successfull functionality. Being the button sensor connnected to port **D5** in the **Grove hat**, and the LED light bar plugged in port **D18**. All the other sensors which require a wired connection must be connected through the correct port.
@@ -71,7 +103,7 @@ The devide should look like the following image in order to proceed with the exe
   <img src="https://github.com/user-attachments/assets/7a2c7016-7834-4eee-a5d6-742583bdc164" />
 </p>
 
-## 2. SSH Connection
+### 6.2. SSH Connection
 To establish the connection between the **RaspberryPi** and our device, we will first have to get the former's **Ip Address**, with the following command executed in the raspi's terminal:
 ```bash
 hostname -I
@@ -82,7 +114,7 @@ ssh admin@<the IP address obtained in the last command>
 ```
 We might also be asked to accept the protocol establishment and introduce the raspi's password to connect. Which the password is just *admin*. After that, we should see that we are now inside the raspi and be able to access all of its containing files.
 
-## 3. Start/Stop the Execution
+### 6.3. Start/Stop the Execution
 To start and stop the automatization process, we have created a respective **bash** file for each task. We will first have to move to the directory where these files are. 
 
 ```bash
