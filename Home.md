@@ -28,16 +28,22 @@ Responsibilities:
 - Upload data using HTTP GET requests
 This file is central for usage metrics such as button presses per day.
 
-### 3.1
-### 3.1
-### 3.1
-### 3.1
-### 3.1
-### 3.1
-### 3.1
-### 3.1
+### 3.2
+### 3.3
+### 3.4
+### 3.5
+### 3.6
+### 3.7
 
+## 4. Audio Integration
 
+## 5. System Automation & OS Management
+
+## 6. Data Storage & Visualisation
+
+## 7. Deployment Workflow
+
+## 8. Replication Guide (Summary)
 
 
 
