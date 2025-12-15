@@ -1,5 +1,3 @@
-Welcome to the SmartBench---Group-7 wiki!
-
 # SMARTBENCH
 This is wiki of the SmartBench project. There is explained everything you need to know.
 
@@ -14,8 +12,30 @@ Smartbench is the final project for our IoT subject for this course, for which w
 xxx
 xxx
 xxx
+xxx
+xxx
+xxx
 
+## 3. Core Python Files
 
+### 3.1 buttonThingSpeak.py
+Role:
+- Detects button presses
+- Sends interaction events to ThingSpeak
+
+Responsibilities:
+- Read GPIO button state
+- Upload data using HTTP GET requests
+This file is central for usage metrics such as button presses per day.
+
+### 3.1
+### 3.1
+### 3.1
+### 3.1
+### 3.1
+### 3.1
+### 3.1
+### 3.1
 
 
 
