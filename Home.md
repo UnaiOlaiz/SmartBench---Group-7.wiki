@@ -23,13 +23,14 @@ This is the final structure of our project, where we have stored all the previou
 ├── old
 │   ├── audio_manager.py
 │   ├── button.log
-│   ├── buttonThingSpeak.py
+│   ├── buttonThingSpeak.py.viejo
 │   ├── cron.log
 │   ├── led.log
 │   ├── light_sensor.py
 │   ├── lights.py
-│   ├── lightsV2.py
+│   ├── lightsV2.py.viejo
 │   ├── trial.txt
+│   ├── wake_sony.sh
 │   ├── weatherleds.py
 │   └── weather.log
 ├── __pycache__
@@ -37,8 +38,7 @@ This is the final structure of our project, where we have stored all the previou
 ├── README.md
 ├── spotify-control.sh
 ├── start_cli.sh
-├── stop_smartbench.sh
-└── wake_sony.sh
+└── stop_smartbench.sh
 ```
 
 ## 3. Core Python Files
