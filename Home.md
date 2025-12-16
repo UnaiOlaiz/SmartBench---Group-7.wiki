@@ -17,7 +17,8 @@ This is the final structure of our project, where we have stored all the previou
 │   ├── influxdata-archive_compat.key
 │   ├── led_weather.py
 │   ├── notif_flash.py
-│   └── weather_influx.py
+│   ├── weather_influx.py
+│   └── voice_control.py
 ├── grove.py
 ├── old
 │   ├── audio_manager.py
@@ -74,6 +75,13 @@ Role:
 
 Responsibilities:
 - When the button is pressed, it will display a flash of white lights. 
+
+### 3.4 voice_control.py
+Role:
+- Microphone processes voice command, "Hicell"(red light that confirms), rigth after that, you say the net command, for example, "turn off the ligths"(while red light, you say it and a blue light should appear).
+
+Responsibilities:
+- If you asko to turn off the ligths, it should turn them off, if "turn on the lights", then, turn them on.
 
 ## 4. Audio Integration
 In order to play music from the bench, we will use the third-party repository `Raspotify`, which will be initialized when the automation is executed. This library will allow the bench to play as a playable device in *Spotify*, making it possible to choose a song to reproduce from our devices and make it sound straight from the bench. 
@@ -133,7 +141,8 @@ final/
 ├── influxdata-archive_compat.key
 ├── led_weather.py
 ├── notif_flash.py
-└── weather_influx.py
+├── weather_influx.py
+└── voice_control.py
 ```
 
 Finally, to start and stop the process these are the required commands to run in a terminal:
