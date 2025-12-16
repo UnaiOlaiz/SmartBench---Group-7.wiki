@@ -2,7 +2,7 @@
 This is wiki of the SmartBench project. There is explained everything you need to know.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/78250eb4-df56-4bea-be33-284456dd7332" width="544" />
+  <img src="https://github.com/user-attachments/assets/1e70e7e4-e155-49ec-ae00-9647a8ef9572" width="544" />
 </p>
 
 ## 1. Project Overview
@@ -83,6 +83,9 @@ Role:
 Responsibilities:
 - If you asko to turn off the ligths, it should turn them off, if "turn on the lights", then, turn them on.
 
+WARNING:
+-It worked well, until we tried integrating it with the rest, the problem is that while led bar gets signal from led_weather, that will collide with the command from the speech recognizer and will not obey, we tried many times but couldn't figure it out. A shame.
+
 ## 4. Audio Integration
 In order to play music from the bench, we will use the third-party repository `Raspotify`, which will be initialized when the automation is executed. This library will allow the bench to play as a playable device in *Spotify*, making it possible to choose a song to reproduce from our devices and make it sound straight from the bench. 
 
@@ -99,7 +102,9 @@ For the task of storing and retrieving temperature information queried from the 
 In order to successfully setup and run the automatized bench, there are several prerequisites we must ensure we fullfill. Which would be the following:
 
 - The bench device must be connected at all times to energy supply.
-- Each sensor connected to the **RaspberryPi** must be connected to the corresponding port to ensure a successfull functionality. Being the button sensor connnected to port **D5** in the **Grove hat**, and the LED light bar plugged in port **D18**. All the other sensors which require a wired connection must be connected through the correct port.
+- Each sensor connected to the RaspberryPi must be connected to the corresponding port in the **Grove hat** to ensure a successfull functionality: 
+
+Button sensor in Port D5, LED light bar in Port D18, Speech Recognizer in UART Port
 - As we are going to execute the automatization process from another device which is not the **RaspberryPi** itself, we highly suggest connecting the latter via a **LAN** wire.
 - Using the **SSH (Secure Shell)** protocol will be possible as long as both devices are connected to the same network, so the device to execute the automatization process from should also be connected via a **LAN** wire to the same network.
 - Tools such as **Python** and **Git** already come pre-installed in the device's SD memory card.
@@ -108,7 +113,7 @@ In order to successfully setup and run the automatized bench, there are several 
 The devide should look like the following image in order to proceed with the execution (the image shows the internal structure of the device, without its design shell):
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/7a2c7016-7834-4eee-a5d6-742583bdc164" />
+  <img src="https://github.com/user-attachments/assets/4e1f03d2-27e1-43af-88ff-b42fa0ef4d72" width="544" />
 </p>
 
 ### 6.2. SSH Connection
